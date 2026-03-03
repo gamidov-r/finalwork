@@ -38,7 +38,7 @@ services:
 
   nginx:
     image: nginx:alpine
-    container_name: django-nginx
+    container_name: auth-nginx
     restart: unless-stopped
     ports:
       - "80:80"

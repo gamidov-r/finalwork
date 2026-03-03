@@ -31,8 +31,8 @@ RUN pip install --no-cache-dir \
     ipython \
     drf-spectacular \
     pytest-django \
-    django-rest-swagger
-
+    django-rest-swagger \
+    gunicorn \
 
 
 
