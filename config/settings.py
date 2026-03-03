@@ -15,7 +15,7 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = eval(os.getenv("DEBUG"))
 
-ALLOWED_HOSTS = ['*', 'localhost', '127.0.0.1', 'web', 'nginx', 'django-web']
+ALLOWED_HOSTS = ['*', 'localhost', '127.0.0.1', 'web', 'nginx', 'auth-web']
 
 
 

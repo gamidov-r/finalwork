@@ -24,10 +24,10 @@ services:
     networks:
       app_network:
         aliases:
-          - django-web
+          - auth-web
           - web
           - django
-    container_name: django-web  # Добавляем явное имя контейнера
+    container_name: auth-web  # Добавляем явное имя контейнера
     healthcheck:
       test: ["CMD-SHELL", "gunicorn --version || exit 1"]  # Проверяем, что gunicorn работает
       interval: 5s
