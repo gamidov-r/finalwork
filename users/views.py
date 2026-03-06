@@ -65,7 +65,7 @@ class RequestAuthCodeView(APIView):
             {
                 "message": "Код подтверждения отправлен",
                 "phone": str(phone),
-                "code": auth_code.code,  # Убрать в продакшене
+                # "code": auth_code.code,
             },
             status=status.HTTP_200_OK,
         )
@@ -103,6 +103,7 @@ class VerifyAuthCodeView(APIView):
         auth_code.save()
 
         user, created = User.objects.get_or_create(phone=phone)
+        print(user, created)
 
         if created:
             pending_invite_code = request.session.get("pending_invite_code")
@@ -114,8 +115,6 @@ class VerifyAuthCodeView(APIView):
                     user.invited_by = inviter
                     user.save()
 
-                    del request.session["pending_invite_code"]
-                    del request.session["pending_invite_phone"]
                 except User.DoesNotExist:
                     pass
 
@@ -304,6 +303,8 @@ def get_code(request):
         AuthCode.objects.filter(phone=phone, is_verified=False).delete()
 
         auth_code = AuthCode.objects.create(phone=phone)
+        # for test
+        # messages.success(request, f"Ваш код подтверждения: {auth_code.code}")
         send_sms(phone=phone, message=f"Ваш код подтверждения: {auth_code.code}")
 
         request.session["auth_phone"] = phone
