@@ -32,7 +32,7 @@ RUN pip install --no-cache-dir \
     drf-spectacular \
     pytest-django \
     django-rest-swagger \
-    gunicorn \
+    gunicorn
 
 
 
